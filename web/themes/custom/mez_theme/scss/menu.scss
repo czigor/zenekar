@@ -1,16 +1,132 @@
-ul.menu,
-ul.menu li.menu-item a,
-ul.menu li.menu-item a.is-active,
-div.language-switcher-language-url ul li a,
-div.language-switcher-language-url ul li a.is-active {
-  color: white;
+@use "variables" as *;
+
+.sf-menu,
+.sf-menu ul,
+ul.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.language-switcher-language-url {
-  a {
-    font-size: 0;
-    span {
-      display: inline-block;
+nav {
+  background: $color-header;
+  ul.sf-menu.sf-style-default {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.4rem;
+    margin-bottom: 0;
+    &.sf-style-default {
+      float: none;
+    }
+    &:hover {
+      background: none;
+      li {
+        background: none;
+      }
+    }
+
+    li {
+      position: relative;
+      background: none;
+      &:hover,
+      &.sfHover {
+        background: none;
+        text-decoration: underline;
+        color: $color-accent;
+        ul li {
+          background: none;
+        }
+      }
+      &.active-trail {
+        span.nolink {
+          color: $color-accent;
+        }
+      }
+      a {
+        color: $color-header-text;
+        &.is-active {
+          background: none;
+          color: $color-accent;
+        }
+        &:hover {
+          background: none;
+        }
+      }
+      span.nolink {
+        color: $color-header-text;
+        background: none;
+        &:hover {
+          border: none;
+          background: none;
+          text-decoration: underline;
+        }
+      }
+
+      ul {
+        min-width: 14rem;
+        background: $color-surface;
+        border-radius: 0 0 0.4rem 0.4rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        border-top-color: $color-text;
+        top: 3.3em;
+        li {
+          background: none;
+          &.sfHover {
+            background: none;
+            color: $color-accent;
+          }
+          a {
+            white-space: normal;
+            font-weight: 500;
+            font-size: 1.2rem;
+            &.is-active {
+              background: none;
+            }
+          }
+        }
+      }
     }
   }
+}
+
+.sf-menu a,
+.sf-menu a:visited,
+.region-header ul.menu a,
+.region-header ul.menu a:visited,
+.sf-menu span.nolink {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  color: $color-header-text;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sf-menu a:hover,
+.sf-menu a:focus,
+.sf-menu a.is-active,
+.sf-menu .sfHover > a,
+.region-header ul.menu a:hover,
+.region-header ul.menu a.is-active {
+  color: $color-accent;
+}
+
+.sf-accordion-toggle a {
+  color: $color-text;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+div.sf-accordion-toggle.sf-style-default {
+  a,
+  a.sf-expanded {
+    background: none;
+    color: $color-header-text;
+  }
+}
+
+ul.sf-menu.sf-style-default.sf-accordion li.sf-expanded,
+ul.sf-menu.sf-style-default.sf-accordion li {
+  background: none;
+  color: $color-header-text;
 }

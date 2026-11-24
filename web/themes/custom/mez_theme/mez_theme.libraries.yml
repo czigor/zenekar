@@ -1,9 +1,14 @@
 base:
   version: VERSION
   css:
-    component:
+    base:
+      '//fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap':
+        type: external
+        minified: true
+    theme:
       css/style.css:
         weight: -10
+    component:
       css/components/action-links.css:
         weight: -10
       css/components/breadcrumb.css:

@@ -12,7 +12,7 @@ id: media.sound.field_description
 field_name: field_description
 entity_type: media
 bundle: sound
-label: Description
+label: Leírás
 description: ''
 required: false
 translatable: false

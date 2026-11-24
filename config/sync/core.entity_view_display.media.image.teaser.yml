@@ -24,21 +24,12 @@ content:
     type: image
     label: visually_hidden
     settings:
-      image_link: ''
+      image_link: file
       image_style: medium
       image_loading:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
-    region: content
-  name:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {  }
-    weight: 1
     region: content
 hidden:
   created: true
@@ -49,5 +40,6 @@ hidden:
   field_pieces: true
   field_tags: true
   langcode: true
+  name: true
   thumbnail: true
   uid: true

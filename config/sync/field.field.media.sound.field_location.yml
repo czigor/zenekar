@@ -10,7 +10,7 @@ id: media.sound.field_location
 field_name: field_location
 entity_type: media
 bundle: sound
-label: Location
+label: Helyszín
 description: ''
 required: false
 translatable: false

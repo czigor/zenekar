@@ -4,17 +4,6 @@ display:
   default:
     display_title: Alapértelmezés
     display_options:
-      pager:
-        options:
-          tags:
-            next: 'Következő ›'
-            previous: '‹ Előző'
-            first: '« Első'
-            last: 'Utolsó »'
-          expose:
-            items_per_page_label: 'Elemek száma oldalanként'
-            items_per_page_options_all_label: '– Mind –'
-            offset_label: Eltolás
       exposed_form:
         options:
           submit_button: Alkalmaz

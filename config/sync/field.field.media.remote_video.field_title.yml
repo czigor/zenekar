@@ -9,7 +9,7 @@ id: media.remote_video.field_title
 field_name: field_title
 entity_type: media
 bundle: remote_video
-label: Title
+label: Cím
 description: ''
 required: true
 translatable: false

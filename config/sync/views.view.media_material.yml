@@ -3,9 +3,7 @@ langcode: hu
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.media.teaser
-    - media.type.file
-    - media.type.image
+    - core.entity_view_mode.media.list_item
     - media.type.remote_video
     - media.type.sound
     - taxonomy.vocabulary.media
@@ -28,7 +26,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Kép-, hang- és videóanyagok'
+      title: 'Hang- és videóanyagok'
       fields:
         name:
           id: name
@@ -82,7 +80,7 @@ display:
         options:
           offset: 0
           pagination_heading_level: h4
-          items_per_page: 30
+          items_per_page: 40
           total_pages: null
           id: 0
           tags:
@@ -197,51 +195,6 @@ display:
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
-        field_date_value:
-          id: field_date_value
-          table: media__field_date
-          field: field_date_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: datetime
-          operator: between
-          value:
-            min: ''
-            max: ''
-            value: ''
-          group: 1
-          exposed: true
-          expose:
-            operator_id: field_date_value_op
-            label: Dátum
-            description: ''
-            use_operator: false
-            operator: field_date_value_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: date
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-            min_placeholder: null
-            max_placeholder: null
-            placeholder: null
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          type: date
         field_location_target_id:
           id: field_location_target_id
           table: media__field_location
@@ -292,54 +245,6 @@ display:
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
-        bundle:
-          id: bundle
-          table: media_field_data
-          field: bundle
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: media
-          entity_field: bundle
-          plugin_id: bundle
-          operator: in
-          value:
-            file: file
-            sound: sound
-            image: image
-            remote_video: remote_video
-          group: 1
-          exposed: true
-          expose:
-            operator_id: bundle_op
-            label: Médiatípus
-            description: ''
-            use_operator: false
-            operator: bundle_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: bundle
-            required: false
-            remember: false
-            multiple: true
-            remember_roles:
-              authenticated: authenticated
-            reduce: true
-          is_grouped: false
-          group_info:
-            label: Médiatípus
-            description: null
-            identifier: bundle
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items:
-              1: {  }
-              2: {  }
-              3: {  }
         field_pieces_target_id:
           id: field_pieces_target_id
           table: media__field_pieces
@@ -435,13 +340,151 @@ display:
           hierarchy: false
           limit: true
           error_message: true
+        field_date_value:
+          id: field_date_value
+          table: media__field_date
+          field: field_date_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: datetime
+          operator: between
+          value:
+            min: ''
+            max: ''
+            value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_date_value_op
+            label: 'Dátum (-tól-ig)'
+            description: ''
+            use_operator: false
+            operator: field_date_value_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: date
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            min_placeholder: null
+            max_placeholder: null
+            placeholder: null
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          type: date
+        bundle:
+          id: bundle
+          table: media_field_data
+          field: bundle
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: media
+          entity_field: bundle
+          plugin_id: bundle
+          operator: in
+          value:
+            sound: sound
+            remote_video: remote_video
+          group: 1
+          exposed: true
+          expose:
+            operator_id: bundle_op
+            label: Médiatípus
+            description: ''
+            use_operator: false
+            operator: bundle_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: bundle
+            required: false
+            remember: false
+            multiple: true
+            remember_roles:
+              authenticated: authenticated
+            reduce: true
+          is_grouped: false
+          group_info:
+            label: Médiatípus
+            description: null
+            identifier: bundle
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items:
+              1: {  }
+              2: {  }
+              3: {  }
+        bundle_1:
+          id: bundle_1
+          table: media_field_data
+          field: bundle
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: media
+          entity_field: bundle
+          plugin_id: bundle
+          operator: in
+          value:
+            sound: sound
+            remote_video: remote_video
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
       style:
         type: grid
       row:
         type: 'entity:media'
         options:
           relationship: none
-          view_mode: teaser
+          view_mode: list_item
       query:
         type: views_query
         options:

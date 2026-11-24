@@ -10,7 +10,7 @@ id: media.sound.field_pieces
 field_name: field_pieces
 entity_type: media
 bundle: sound
-label: Pieces
+label: Darabok
 description: ''
 required: false
 translatable: false

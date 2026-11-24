@@ -1,0 +1,30 @@
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  background-color: #2a2a2a;
+  color: #2a2a2a;
+}
+body .site-main {
+  background-color: #f3f1ec;
+  color: #2a2a2a;
+  padding: 20px 60px;
+  border-radius: 6px;
+  margin-left: 8.3%;
+  margin-right: 8.3%;
+}
+body .block-page-title-block {
+  display: flex;
+  justify-content: center;
+}
+body a {
+  color: #2b6aa3;
+}
+body a:hover {
+  color: #1d4f7c;
+}
+body nav.action-links,
+body nav.tabs {
+  background-color: #f3f1ec;
+}
+
+/*# sourceMappingURL=html.css.map */

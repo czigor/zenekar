@@ -33,7 +33,7 @@ settings:
   hoverintent: 1
   touch: 3
   touchbh: 2
-  touchdh: 0
+  touchdh: 1
   touchbp: 768
   touchua: 0
   touchual: ''

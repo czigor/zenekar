@@ -11,7 +11,7 @@ id: media.remote_video.field_date
 field_name: field_date
 entity_type: media
 bundle: remote_video
-label: Date
+label: Dátum
 description: ''
 required: false
 translatable: false

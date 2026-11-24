@@ -1,0 +1,97 @@
+uuid: 44ad013b-8f36-4fb2-a68a-dd6d108e794f
+langcode: hu
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.list_item
+    - field.field.media.image.field_concert
+    - field.field.media.image.field_date
+    - field.field.media.image.field_description
+    - field.field.media.image.field_location
+    - field.field.media.image.field_media_image
+    - field.field.media.image.field_pieces
+    - field.field.media.image.field_tags
+    - image.style.medium
+    - media.type.image
+  module:
+    - datetime
+    - image
+    - text
+id: media.image.list_item
+targetEntityType: media
+bundle: image
+mode: list_item
+content:
+  field_concert:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_date:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: html_date
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_location:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: file
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_pieces:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  created: true
+  langcode: true
+  thumbnail: true
+  uid: true

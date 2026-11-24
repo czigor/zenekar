@@ -1,0 +1,11 @@
+uuid: 48529cbe-a7a8-424b-af31-ffdfd2e37a12
+langcode: hu
+status: true
+dependencies:
+  module:
+    - media
+id: media.list_item
+label: 'Lista elem'
+description: null
+targetEntityType: media
+cache: true

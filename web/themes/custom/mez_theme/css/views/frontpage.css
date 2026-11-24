@@ -1,0 +1,43 @@
+.view-frontpage .view-header {
+  display: flex;
+  justify-content: center;
+  top: -20px;
+  position: relative;
+}
+.view-frontpage .views-row {
+  display: flex;
+  flex-flow: column wrap;
+  flex-wrap: wrap;
+  margin: 20px;
+  gap: 10px;
+  background-color: #ccc;
+  border-radius: 0.75rem;
+  padding: 20px;
+}
+@media (min-width: 576px) {
+  .view-frontpage .views-row .views-field-title,
+  .view-frontpage .views-row .views-field-body {
+    width: calc(70% - 5px);
+  }
+}
+@media (max-width: 576px) {
+  .view-frontpage .views-row .views-field-title,
+  .view-frontpage .views-row .views-field-body {
+    width: 100%;
+  }
+}
+@media (min-width: 576px) {
+  .view-frontpage .views-row .views-field-field-media {
+    width: calc(30% - 5px);
+  }
+}
+@media (max-width: 576px) {
+  .view-frontpage .views-row .views-field-field-media {
+    width: 100%;
+  }
+}
+.view-frontpage .views-row .views-field-title {
+  font-size: 1.5em;
+}
+
+/*# sourceMappingURL=frontpage.css.map */

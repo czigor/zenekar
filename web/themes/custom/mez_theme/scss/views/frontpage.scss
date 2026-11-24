@@ -1,0 +1,41 @@
+@use "../variables" as *;
+
+.view-frontpage {
+  .view-header {
+    display: flex;
+    justify-content: center;
+    top: -20px;
+    position: relative;
+  }
+  .views-row {
+    display: flex;
+    flex-flow: column wrap;
+    flex-wrap: wrap;
+    margin: 20px;
+    gap: 10px;
+    background-color: $color-box-bg;
+    border-radius: $radius;
+    padding: 20px;
+
+    .views-field-title,
+    .views-field-body {
+      @media (min-width: $media-sm) {
+        width: calc(70% - 5px);
+      }
+      @media (max-width: $media-sm) {
+        width: 100%;
+      }
+    }
+    .views-field-field-media {
+      @media (min-width: $media-sm) {
+        width: calc(30% - 5px);
+      }
+      @media (max-width: $media-sm) {
+        width: 100%;
+      }
+    }
+    .views-field-title {
+      font-size: 1.5em;
+    }
+  }
+}

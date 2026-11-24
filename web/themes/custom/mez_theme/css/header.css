@@ -1,6 +1,57 @@
+.site-header {
+  background: #2b2b2b;
+  color: #fff;
+  box-shadow: 0 1px 0 #1a1a1a;
+  font-size: 18px;
+}
+
+.site-header__inner,
 .region-header {
-  background-color: #000;
   display: flex;
+  gap: 1.25rem;
+  margin: 0 auto;
+}
+
+.region-header {
+  width: 100%;
+  background: transparent;
+  flex: 1;
+}
+
+.block-system-branding-block {
+  flex: 0 0 auto;
+}
+.block-system-branding-block img {
+  height: 50px;
+}
+
+.block-superfish,
+.block-superfish .content,
+.sf-accordion-toggle {
+  flex: 1 1 auto;
+}
+
+.block-language {
+  margin: 10px 10px 0 10px;
+  flex: 0 0 auto;
+}
+
+.language-switcher-language-url ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-switcher-language-url a {
+  font-size: 0;
+  line-height: 0;
+}
+
+.language-switcher-language-url a span {
+  display: inline-block;
 }
 
 /*# sourceMappingURL=header.css.map */

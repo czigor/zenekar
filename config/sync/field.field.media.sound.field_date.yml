@@ -11,7 +11,7 @@ id: media.sound.field_date
 field_name: field_date
 entity_type: media
 bundle: sound
-label: Date
+label: Dátum
 description: ''
 required: false
 translatable: false

@@ -2,6 +2,9 @@ name: mez_theme
 type: theme
 'base theme': false
 version: 1.0.0
+description: 'Theme for the Műegyetemi Szimfonikus Zenekar.'
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.4.1'
 libraries:
   - mez_theme/base
   - mez_theme/messages
@@ -21,6 +24,11 @@ libraries-extend:
     - mez_theme/progress
   core/drupal.tablesort:
     - mez_theme/drupal.tablesort
-description: ''
-core_version_requirement: ^11
-generator: 'starterkit_theme:11.4.1'
+regions:
+  header: Header
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar_first: 'Sidebar first'
+  sidebar_second: 'Sidebar second'
+  footer: Footer

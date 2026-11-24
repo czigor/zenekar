@@ -10,7 +10,7 @@ id: media.image.field_concert
 field_name: field_concert
 entity_type: media
 bundle: image
-label: Concert
+label: Koncert
 description: ''
 required: false
 translatable: false

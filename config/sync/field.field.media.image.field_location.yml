@@ -10,7 +10,7 @@ id: media.image.field_location
 field_name: field_location
 entity_type: media
 bundle: image
-label: Location
+label: Helyszín
 description: ''
 required: false
 translatable: false

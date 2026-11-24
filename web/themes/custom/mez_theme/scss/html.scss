@@ -1,0 +1,30 @@
+@use "variables" as *;
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  background-color: $color-surface;
+  color: $color-text;
+  .site-main {
+    background-color: $color-page;
+    color: $color-text;
+    padding: 20px 60px;
+    border-radius: 6px;
+    margin-left: 8.3%;
+    margin-right: 8.3%;
+  }
+  .block-page-title-block {
+    display: flex;
+    justify-content: center;
+  }
+  a {
+    color: $color-link;
+    &:hover {
+      color: $color-link-hover;
+    }
+  }
+  nav.action-links,
+  nav.tabs {
+    background-color: $color-page;
+  }
+}

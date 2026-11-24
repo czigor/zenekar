@@ -21,7 +21,7 @@ source:
 process:
   bundle:
     plugin: mez_media_bundle
-  name: filename
+  name: title_field
   uid:
     -
       plugin: migration_lookup
@@ -40,7 +40,7 @@ process:
       bundle: remote_video
     -
       plugin: get
-      source: filename
+      source: title_field
   field_media_oembed_video:
     -
       plugin: mez_skip_unless_bundle
@@ -166,7 +166,7 @@ process:
   field_pieces:
     -
       plugin: sub_process
-      source: field_piece
+      source: field_pieces
       process:
         target_id:
           -

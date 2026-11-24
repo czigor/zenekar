@@ -1,0 +1,33 @@
+uuid: 66f858aa-e9d9-452e-98e6-8ba553ca717d
+langcode: hu
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.list_item
+    - field.field.media.image_private.field_media_image
+    - image.style.large
+    - media.type.image_private
+  module:
+    - image
+id: media.image_private.list_item
+targetEntityType: media
+bundle: image_private
+mode: list_item
+content:
+  field_media_image:
+    type: image
+    label: visually_hidden
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true
