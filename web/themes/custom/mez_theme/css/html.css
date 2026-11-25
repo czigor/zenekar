@@ -12,6 +12,14 @@ body .site-main {
   margin-left: 8.3%;
   margin-right: 8.3%;
 }
+@media (max-width: 420px) {
+  body .site-main {
+    margin-left: 0;
+    margin-right: 0;
+    border: none;
+    padding: 10px;
+  }
+}
 body .block-page-title-block {
   display: flex;
   justify-content: center;
@@ -25,6 +33,25 @@ body a:hover {
 body nav.action-links,
 body nav.tabs {
   background-color: #f3f1ec;
+}
+body footer {
+  margin-left: 8.3%;
+  margin-right: 8.3%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+@media (min-width: 768px) {
+  body footer .region-footer {
+    display: flex;
+  }
+}
+body footer .region-footer .menu--account a {
+  color: #fff;
+}
+@media (min-width: 768px) {
+  body footer .region-footer #block-mez-theme-footer .field__item {
+    display: flex;
+  }
 }
 
 /*# sourceMappingURL=html.css.map */

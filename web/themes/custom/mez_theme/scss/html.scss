@@ -12,6 +12,12 @@ body {
     border-radius: 6px;
     margin-left: 8.3%;
     margin-right: 8.3%;
+    @media (max-width: 420px) {
+      margin-left: 0;
+      margin-right: 0;
+      border: none;
+      padding: 10px;
+    }
   }
   .block-page-title-block {
     display: flex;
@@ -26,5 +32,28 @@ body {
   nav.action-links,
   nav.tabs {
     background-color: $color-page;
+  }
+  footer {
+    margin-left: 8.3%;
+    margin-right: 8.3%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    .region-footer {
+      @media (min-width: $media-lg) {
+        display: flex;
+      }
+      .menu--account {
+        a {
+          color: $color-footer-text;
+        }
+      }
+      #block-mez-theme-footer {
+        .field__item {
+          @media (min-width: $media-lg) {
+            display: flex;
+          }
+        }
+      }
+    }
   }
 }

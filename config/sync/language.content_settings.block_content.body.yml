@@ -1,0 +1,16 @@
+uuid: 763538db-e597-4796-866f-929a8a727c3a
+langcode: hu
+status: true
+dependencies:
+  config:
+    - block_content.type.body
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.body
+target_entity_type_id: block_content
+target_bundle: body
+default_langcode: site_default
+language_alterable: true

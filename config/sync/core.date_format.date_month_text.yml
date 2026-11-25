@@ -1,0 +1,8 @@
+uuid: 89b2974a-30bc-4c9a-9f1e-34d484de4026
+langcode: hu
+status: true
+dependencies: {  }
+id: date_month_text
+label: 'Dátum szöveghónappal'
+locked: false
+pattern: 'Y. F j.'

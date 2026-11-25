@@ -1,0 +1,23 @@
+uuid: 7b36daed-7057-49ab-9a4e-6bbf3f81f1e0
+langcode: hu
+status: true
+dependencies:
+  config:
+    - block_content.type.body
+    - field.field.block_content.body.field_body
+  module:
+    - text
+id: block_content.body.default
+targetEntityType: block_content
+bundle: body
+mode: default
+content:
+  field_body:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true

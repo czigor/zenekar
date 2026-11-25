@@ -20,6 +20,7 @@ settings:
       - bulletedList
       - numberedList
       - drupalMedia
+      - sourceEditing
   plugins:
     ckeditor5_heading:
       enabled_headings:
@@ -34,7 +35,9 @@ settings:
         startIndex: true
         styles: false
       multiBlock: true
+    ckeditor5_sourceEditing:
+      allowed_tags: {  }
     media_media:
-      allow_view_mode_override: false
+      allow_view_mode_override: true
 image_upload:
   status: false

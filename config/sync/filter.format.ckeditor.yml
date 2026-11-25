@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.media.full
+    - core.entity_view_mode.media.ikon
   module:
     - media
 name: CKEditor
@@ -16,7 +17,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p> <h2> <h3> <h4> <h5> <h6> <strong> <em> <u> <blockquote> <a href> <ul> <ol reversed start> <li> <drupal-media data-entity-type data-entity-uuid alt>'
+      allowed_html: '<br> <p> <h2> <h3> <h4> <h5> <h6> <strong> <em> <u> <blockquote> <a href> <ul> <ol reversed start> <li> <drupal-media data-entity-type data-entity-uuid alt data-view-mode>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_image_lazy_load:
@@ -34,6 +35,7 @@ filters:
       default_view_mode: default
       allowed_view_modes:
         full: full
+        ikon: ikon
       allowed_media_types:
         file: file
         image: image

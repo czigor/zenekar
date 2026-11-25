@@ -11,7 +11,7 @@ id: node.media_asset.field_day_date
 field_name: field_day_date
 entity_type: node
 bundle: media_asset
-label: Date
+label: Dátum
 description: ''
 required: false
 translatable: false

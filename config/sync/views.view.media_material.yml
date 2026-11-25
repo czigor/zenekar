@@ -13,7 +13,7 @@ dependencies:
     - taxonomy
     - user
 id: media_material
-label: 'Kép-, hang- és videóanyagok'
+label: 'Hang- és videóanyagok'
 module: views
 description: ''
 tag: ''
@@ -479,7 +479,13 @@ display:
         groups:
           1: AND
       style:
-        type: grid
+        type: grid_responsive
+        options:
+          uses_fields: false
+          columns: 4
+          cell_min_width: 300
+          grid_gutter: 10
+          alignment: horizontal
       row:
         type: 'entity:media'
         options:

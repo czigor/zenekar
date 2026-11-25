@@ -10,7 +10,7 @@ id: node.media_asset.field_tags
 field_name: field_tags
 entity_type: node
 bundle: media_asset
-label: Tags
+label: Címkék
 description: ''
 required: false
 translatable: false

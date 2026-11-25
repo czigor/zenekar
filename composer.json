@@ -36,6 +36,7 @@
         "drupal/migrate_upgrade": "^4.0",
         "drupal/paragraphs": "^1.15",
         "drupal/pathauto": "^1.x-dev",
+        "drupal/responsive_tables_filter": "^2.1",
         "drupal/superfish": "^1.17",
         "drupal/ultimate_cron": "^2.0@beta",
         "drupal/views_accordion": "^2.0",

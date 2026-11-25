@@ -1,0 +1,26 @@
+uuid: 59d2388b-df07-4fb3-a3b5-8c24c18f6488
+langcode: hu
+status: true
+dependencies:
+  config:
+    - block_content.type.body
+    - field.storage.block_content.field_body
+    - filter.format.ckeditor
+  module:
+    - text
+id: block_content.body.field_body
+field_name: field_body
+entity_type: block_content
+bundle: body
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - ckeditor
+field_type: text_with_summary

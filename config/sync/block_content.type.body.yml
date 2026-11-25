@@ -1,0 +1,8 @@
+uuid: 4aba405c-c8a9-4922-82ca-52b26353cfc4
+langcode: hu
+status: true
+dependencies: {  }
+id: body
+label: Body
+revision: false
+description: null

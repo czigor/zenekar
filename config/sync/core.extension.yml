@@ -6,6 +6,7 @@ module:
   admin_toolbar: 0
   admin_toolbar_tools: 0
   block: 0
+  block_content: 0
   breakpoint: 0
   chosen: 0
   chosen_lib: 0
@@ -60,6 +61,7 @@ module:
   path: 0
   path_alias: 0
   phpass: 0
+  responsive_tables_filter: 0
   superfish: 0
   syslog: 0
   system: 0
@@ -83,4 +85,5 @@ module:
   minimal: 1000
 theme:
   mez_theme: 0
+  claro: 0
 profile: minimal

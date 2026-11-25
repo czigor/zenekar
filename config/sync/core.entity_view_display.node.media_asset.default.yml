@@ -22,16 +22,16 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
   field_day_date:
     type: datetime_default
-    label: hidden
+    label: inline
     settings:
       timezone_override: ''
       format_type: medium
     third_party_settings: {  }
-    weight: 1
+    weight: 0
     region: content
   field_media:
     type: entity_reference_entity_view
@@ -44,7 +44,7 @@ content:
     region: content
   field_tags:
     type: entity_reference_label
-    label: hidden
+    label: inline
     settings:
       link: true
     third_party_settings: {  }

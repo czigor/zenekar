@@ -1,0 +1,23 @@
+uuid: a369f196-ec0d-4362-8bf7-f4263a1a11c5
+langcode: hu
+status: true
+dependencies:
+  content:
+    - 'block_content:body:897a2e80-b780-4ad6-9c6b-c9bd5474499d'
+  module:
+    - block_content
+  theme:
+    - mez_theme
+id: mez_theme_footer
+theme: mez_theme
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:897a2e80-b780-4ad6-9c6b-c9bd5474499d'
+settings:
+  id: 'block_content:897a2e80-b780-4ad6-9c6b-c9bd5474499d'
+  label: Lábléc
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

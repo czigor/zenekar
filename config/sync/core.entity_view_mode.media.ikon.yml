@@ -1,0 +1,11 @@
+uuid: 759adb77-3f40-49b2-aec1-165deb484557
+langcode: hu
+status: true
+dependencies:
+  module:
+    - media
+id: media.ikon
+label: Ikon
+description: null
+targetEntityType: media
+cache: true

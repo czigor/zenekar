@@ -3,7 +3,7 @@ _core:
 type: standard
 theme: filled_blue
 size: large
-text: 'Sign in with Google'
+text: signin_with
 shape: rectangular
 logo_alignment: left
 locale: ''

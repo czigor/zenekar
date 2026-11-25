@@ -1,0 +1,13 @@
+uuid: b042d187-958b-4e3a-9409-2446346c1704
+langcode: hu
+status: false
+dependencies:
+  module:
+    - block_content
+_core:
+  default_config_hash: Q7yUUYeRLByl-MCGveKKF_KhAtNICLCMJuKWfugCvso
+id: block_content.full
+label: Teljes
+description: ''
+targetEntityType: block_content
+cache: true
