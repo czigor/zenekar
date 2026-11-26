@@ -235,8 +235,8 @@ settings:
   draft_pending_multiple_message: ''
   confirmation_type: page
   confirmation_url: ''
-  confirmation_title: ''
-  confirmation_message: ''
+  confirmation_title: Jelentkezés
+  confirmation_message: '<p>Köszönjük a jelentkezésed! Hamarosan felvesszük veled a kapcsolatot.</p>'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''

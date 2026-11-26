@@ -31,6 +31,7 @@ module:
   geolocation_address: 0
   geolocation_leaflet: 0
   googlelogin: 0
+  honeypot: 0
   image: 0
   jquery_ui: 0
   jquery_ui_accordion: 0

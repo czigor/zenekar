@@ -1,0 +1,29 @@
+uuid: 4df5c449-bea7-42f2-87c8-b9bb3dd6d962
+langcode: hu
+status: true
+dependencies:
+  module:
+    - honeypot
+title: 'Alapértelmezett időzítő-kezelő'
+id: honeypot_cron
+weight: 0
+module: honeypot
+callback: 'honeypot#cron'
+scheduler:
+  id: simple
+  configuration:
+    rules:
+      - '*/15+@ * * * *'
+launcher:
+  id: serial
+  configuration:
+    timeouts:
+      lock_timeout: 3600
+    launcher:
+      thread: 0
+logger:
+  id: database
+  configuration:
+    method: '3'
+    expire: 1209600
+    retain: 1000

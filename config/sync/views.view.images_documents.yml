@@ -536,6 +536,12 @@ display:
             group_items: {  }
       style:
         type: grid_responsive
+        options:
+          grouping: {  }
+          columns: 4
+          cell_min_width: 300
+          grid_gutter: 10
+          alignment: horizontal
       row:
         type: fields
         options:

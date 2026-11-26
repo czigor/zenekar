@@ -41,7 +41,7 @@ elements: |-
   actions:
     '#type': webform_actions
     '#title': 'Submit button(s)'
-    '#submit__label': 'Send message'
+    '#submit__label': 'Üzenet küldése'
 css: ''
 javascript: ''
 settings:
@@ -147,10 +147,10 @@ settings:
   draft_loaded_message: ''
   draft_pending_single_message: ''
   draft_pending_multiple_message: ''
-  confirmation_type: url_message
+  confirmation_type: page
   confirmation_url: '<front>'
-  confirmation_title: ''
-  confirmation_message: 'Az üzenet elküldve.'
+  confirmation_title: Kapcsolat
+  confirmation_message: '<p>Köszönjük az üzeneted! Hamarosan felvesszük veled a kapcsolatot.</p>'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''

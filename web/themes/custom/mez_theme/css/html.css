@@ -12,7 +12,7 @@ body .site-main {
   margin-left: 8.3%;
   margin-right: 8.3%;
 }
-@media (max-width: 420px) {
+@media (max-width: 576px) {
   body .site-main {
     margin-left: 0;
     margin-right: 0;

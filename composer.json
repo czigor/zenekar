@@ -30,6 +30,7 @@
         "drupal/flags": "^2.1",
         "drupal/geolocation": "^4",
         "drupal/googlelogin-googlelogin": "^9.9",
+        "drupal/honeypot": "^2.2",
         "drupal/metatag": "^2",
         "drupal/migrate_plus": "^6.0",
         "drupal/migrate_tools": "^6.1",
