@@ -1,0 +1,33 @@
+uuid: 8dec157f-2e59-4205-b313-cf7614178093
+langcode: hu
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.instruments.field_is_for_application
+    - taxonomy.vocabulary.instruments
+  module:
+    - text
+id: taxonomy_term.instruments.default
+targetEntityType: taxonomy_term
+bundle: instruments
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_is_for_application:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true

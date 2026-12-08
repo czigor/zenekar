@@ -75,10 +75,16 @@ elements: |-
   musical_data:
     '#type': fieldset
     '#title': 'Zenei adatok'
-    hangszer:
-      '#type': textfield
+    instrument:
+      '#type': webform_entity_select
       '#title': Hangszer
-      '#required': true
+      '#target_type': taxonomy_term
+      '#selection_handler': views
+      '#selection_settings':
+        view:
+          view_name: instruments_for_application
+          display_name: entity_reference_1
+          arguments: {  }
     own_instrument:
       '#type': radios
       '#title': 'Van-e saját hangszered?'

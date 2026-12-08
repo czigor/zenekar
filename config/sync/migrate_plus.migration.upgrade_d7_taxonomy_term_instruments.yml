@@ -57,7 +57,8 @@ process:
   langcode:
     -
       plugin: default_value
-      default_value: hu
+      default_value: en
+  field_is_for_application: field_is_for_application
 destination:
   plugin: 'entity:taxonomy_term'
   default_bundle: instruments

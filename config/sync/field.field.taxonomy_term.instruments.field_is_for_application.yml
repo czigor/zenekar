@@ -1,0 +1,21 @@
+uuid: 4c2933ff-38c6-4f44-a54b-c8ec6cc5b0b9
+langcode: hu
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_is_for_application
+    - taxonomy.vocabulary.instruments
+id: taxonomy_term.instruments.field_is_for_application
+field_name: field_is_for_application
+entity_type: taxonomy_term
+bundle: instruments
+label: 'Is for application'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Be
+  off_label: Ki
+field_type: boolean
