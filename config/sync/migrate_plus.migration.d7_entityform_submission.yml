@@ -53,26 +53,33 @@ process:
   data:
     plugin: webform_data
     mapping:
-      name:
-        source: name_field
-      birth_year:
-        source: field_birth_year
+      address: field_address
+      birth_year: field_birth_year
+      bme_contact: field_student_status
       email: field_app_email
-      bme_contact:
-        -
-          plugin: get
-          source: field_student_status
-        -
-          plugin: migration_lookup
-          migration: upgrade_d7_taxonomy_term_student_status
-      studies: field_studies
-      workplace: field_job_workplace
+      highest_music_class: field_music_class
+      instrument: field_app_instrument_ref
+      instrument_deprecated: field_app_instrument
+      last_pieces: field_learnt_pieces
+      last_teacher_name: field_last_teacher
+      music_school_name: field_music_school
+      name: name_field
+      orchestra_source: field_how_did_you_hear_about_us_
+      orchestra_type: field_orchestra_type
+      orchestra_years: field_experience
+      own_instrument: field_own_instrument
       phone: field_app_phone
-      address:
-        source: field_address
+      prizes: field_prizes_results
+      remark: field_remark
+      studies: field_studies
+      study_years: field_study_years
       temporary_address: field_temp_address
+      workplace: field_job_workplace
+      application_status: field_application_status
+      private_comment: field_private_comment
+      application_scoresheet: field_application_scoresheet
 destination:
-  plugin: 'entity:webform_submission'
+  plugin: mez_webform_submission
 idMap: {  }
 migration_dependencies:
   required: {  }

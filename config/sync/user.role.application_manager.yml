@@ -1,9 +1,14 @@
 uuid: fcbaed6c-ed1e-48e8-92ad-4d417c74ebba
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - webform
 id: application_manager
 label: 'application manager'
 weight: 6
 is_admin: null
-permissions: {  }
+permissions:
+  - 'edit any webform submission'
+  - 'view any webform submission'
+  - 'view own webform submission'

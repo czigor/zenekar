@@ -13,6 +13,9 @@ title: Jelentkezés
 description: ''
 categories: {  }
 elements: |-
+  markup:
+    '#type': webform_markup
+    '#markup': '<p>Örömmel köszöntünk a Jelentkezés oldalon! Mielőtt kitöltenéd és elküldenéd jelentkezésedet, kérünk olvassd el a <a href="/hu/csatlakozz-a-zenekarhoz">csatlakozás hasznos információkat tartalmazó olalt</a> ha még nem tetted volna meg. Jelentkezz bátran. A jelentkezésed befogadásá egy automatikus elektronikus levél jelzi. Ha ez pár percen belül nem érkezik meg, próbáld meg elküldeni újra vagy jelezd a hibát a mez####[kukac]gmail[pont]com címre (ahol a #### számhelyére a Zenekar alapításának éve írandó).</p>'
   personal:
     '#type': fieldset
     '#title': 'Személyes adatok'
@@ -32,22 +35,42 @@ elements: |-
       '#type': webform_email_confirm
       '#title': Email
       '#required': true
+      '#confirm__title': 'Email megerősítése'
     phone:
       '#type': tel
       '#title': Telefon
       '#required': true
     bme_contact:
-      '#type': webform_term_select
+      '#type': webform_entity_select
       '#title': 'Kapcsolat a BME-vel'
       '#required': true
-      '#vocabulary': student_status
+      '#target_type': taxonomy_term
+      '#selection_handler': 'default:taxonomy_term'
+      '#selection_settings':
+        target_bundles:
+          student_status: student_status
+        sort:
+          field: name
+          direction: asc
     studies:
       '#type': textfield
       '#title': Tanulmányok
+    workplace:
+      '#type': textfield
+      '#title': 'Munkahely és foglalkozás'
     address:
       '#type': address
       '#title': 'Állandó lakcím'
       '#title_display': before
+      '#access_create_roles': {  }
+      '#access_create_permissions':
+        - 'edit any webform submission'
+      '#access_update_roles': {  }
+      '#access_update_permissions':
+        - 'edit any webform submission'
+      '#access_view_roles': {  }
+      '#access_view_permissions':
+        - 'view any webform submission'
       '#field_overrides':
         givenName: hidden
         additionalName: hidden
@@ -62,6 +85,15 @@ elements: |-
       '#type': address
       '#title': 'Ideiglenes lakcím'
       '#title_display': before
+      '#access_create_roles': {  }
+      '#access_create_permissions':
+        - 'edit any webform submission'
+      '#access_update_roles': {  }
+      '#access_update_permissions':
+        - 'edit any webform submission'
+      '#access_view_roles': {  }
+      '#access_view_permissions':
+        - 'view any webform submission'
       '#field_overrides':
         givenName: hidden
         additionalName: hidden
@@ -85,12 +117,24 @@ elements: |-
           view_name: instruments_for_application
           display_name: entity_reference_1
           arguments: {  }
+      '#required': true
+    instrument_deprecated:
+      '#type': textfield
+      '#title': 'Hangszer (régi)'
+      '#access_create_roles': {  }
+      '#access_create_permissions':
+        - 'edit any webform submission'
+      '#access_update_roles': {  }
+      '#access_update_permissions':
+        - 'edit any webform submission'
+      '#access_view_permissions':
+        - 'view any webform submission'
     own_instrument:
       '#type': radios
       '#title': 'Van-e saját hangszered?'
       '#options':
-        'no': nincs
-        'yes': van
+        - nincs
+        - van
       '#required': true
     last_pieces:
       '#type': textarea
@@ -114,16 +158,16 @@ elements: |-
       last_teacher_name:
         '#type': textfield
         '#title': 'Utolsó tanár neve'
-      orchestra_years:
-        '#type': textfield
-        '#title': 'Zenekari gyakorlat hossza (év)'
-        '#required': true
-      orchestra_type:
-        '#type': textfield
-        '#title': 'Zenekar jellege'
-      prizes:
-        '#type': textfield
-        '#title': 'Jelentősebb zenei eredmények, díjak, évszámmal'
+    orchestra_years:
+      '#type': textfield
+      '#title': 'Zenekari gyakorlat hossza (év)'
+      '#required': true
+    orchestra_type:
+      '#type': textfield
+      '#title': 'Zenekar jellege'
+    prizes:
+      '#type': textfield
+      '#title': 'Jelentősebb zenei eredmények, díjak, évszámmal'
   orchestra_source:
     '#type': textfield
     '#title': 'Honnan hallottál a zenekarról?'
@@ -131,9 +175,53 @@ elements: |-
   remark:
     '#type': textarea
     '#title': ' Megjegyzés, kérdés, kérés'
-  workplace:
-    '#type': textfield
-    '#title': 'Munkahely és foglalkozás'
+  application_status:
+    '#type': webform_entity_select
+    '#title': 'Jelentkezés állapota'
+    '#required': true
+    '#access_create_roles': {  }
+    '#access_create_permissions':
+      - 'view any webform submission'
+    '#access_update_roles': {  }
+    '#access_update_permissions':
+      - 'view any webform submission'
+    '#access_view_roles': {  }
+    '#access_view_permissions':
+      - 'view any webform submission'
+    '#target_type': taxonomy_term
+    '#selection_handler': 'default:taxonomy_term'
+    '#selection_settings':
+      target_bundles:
+        application_status: application_status
+      sort:
+        field: name
+        direction: asc
+  private_comment:
+    '#type': textarea
+    '#title': 'Privát megjegyzés'
+    '#access_create_roles': {  }
+    '#access_create_permissions':
+      - 'edit any webform submission'
+    '#access_update_roles': {  }
+    '#access_update_permissions':
+      - 'edit any webform submission'
+    '#access_view_roles': {  }
+    '#access_view_permissions':
+      - 'view any webform submission'
+  application_scoresheet:
+    '#type': webform_link
+    '#title': Pontozólap
+    '#access_create_roles': {  }
+    '#access_create_permissions':
+      - 'edit any webform submission'
+    '#access_update_roles': {  }
+    '#access_update_permissions':
+      - 'edit any webform submission'
+    '#access_view_roles': {  }
+    '#access_view_permissions':
+      - 'view any webform submission'
+    '#title__title': 'Pontozólap pontszám'
+    '#url__title': 'Pontozólap hivatkozás webcím'
 css: ''
 javascript: ''
 settings:
