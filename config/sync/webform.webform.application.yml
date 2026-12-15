@@ -58,52 +58,6 @@ elements: |-
     workplace:
       '#type': textfield
       '#title': 'Munkahely és foglalkozás'
-    address:
-      '#type': address
-      '#title': 'Állandó lakcím'
-      '#title_display': before
-      '#access_create_roles': {  }
-      '#access_create_permissions':
-        - 'edit any webform submission'
-      '#access_update_roles': {  }
-      '#access_update_permissions':
-        - 'edit any webform submission'
-      '#access_view_roles': {  }
-      '#access_view_permissions':
-        - 'view any webform submission'
-      '#field_overrides':
-        givenName: hidden
-        additionalName: hidden
-        familyName: hidden
-        organization: hidden
-        addressLine2: hidden
-        addressLine3: hidden
-        sortingCode: hidden
-        dependentLocality: hidden
-        administrativeArea: hidden
-    temporary_address:
-      '#type': address
-      '#title': 'Ideiglenes lakcím'
-      '#title_display': before
-      '#access_create_roles': {  }
-      '#access_create_permissions':
-        - 'edit any webform submission'
-      '#access_update_roles': {  }
-      '#access_update_permissions':
-        - 'edit any webform submission'
-      '#access_view_roles': {  }
-      '#access_view_permissions':
-        - 'view any webform submission'
-      '#field_overrides':
-        givenName: hidden
-        additionalName: hidden
-        familyName: hidden
-        organization: hidden
-        addressLine2: hidden
-        addressLine3: hidden
-        sortingCode: hidden
-        dependentLocality: hidden
-        administrativeArea: hidden
   musical_data:
     '#type': fieldset
     '#title': 'Zenei adatok'
