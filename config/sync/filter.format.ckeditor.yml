@@ -17,7 +17,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p> <h2> <h3> <h4> <h5> <h6> <strong> <em> <u> <blockquote> <a href> <ul> <ol reversed start> <li> <drupal-media data-entity-type data-entity-uuid alt data-view-mode>'
+      allowed_html: '<a href> <blockquote> <br> <drupal-media data-entity-type data-entity-uuid alt data-view-mode> <em> <h2> <h3> <h4> <h5> <h6> <li> <ol reversed start> <p> <strong> <u> <ul>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_image_lazy_load:

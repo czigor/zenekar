@@ -7,7 +7,7 @@ dependencies:
     - filter.format.ckeditor
     - node.type.person
   module:
-    - text
+    - text_with_summary
 id: node.person.field_public_description
 field_name: field_public_description
 entity_type: node

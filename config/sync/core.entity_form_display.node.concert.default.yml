@@ -17,7 +17,7 @@ dependencies:
     - media_library
     - paragraphs
     - path
-    - text
+    - text_with_summary
 id: node.concert.default
 targetEntityType: node
 bundle: concert

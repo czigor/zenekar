@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.mez_news
   module:
-    - text
+    - text_with_summary
 id: node.mez_news.body
 field_name: body
 entity_type: node

@@ -4,13 +4,13 @@ status: true
 dependencies:
   module:
     - block_content
-    - text
+    - text_with_summary
 id: block_content.field_body
 field_name: field_body
 entity_type: block_content
 type: text_with_summary
 settings: {  }
-module: text
+module: text_with_summary
 locked: false
 cardinality: 1
 translatable: true

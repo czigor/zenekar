@@ -8,7 +8,7 @@ dependencies:
     - filter.format.plain_text
     - node.type.person
   module:
-    - text
+    - text_with_summary
 id: node.person.body
 field_name: body
 entity_type: node

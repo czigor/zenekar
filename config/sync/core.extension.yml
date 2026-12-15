@@ -17,6 +17,7 @@ module:
   datetime: 0
   datetime_range: 0
   dblog: 0
+  devel: 0
   dynamic_page_cache: 0
   editor: 0
   entity_reference_revisions: 0
@@ -68,6 +69,7 @@ module:
   system: 0
   taxonomy: 0
   text: 0
+  text_with_summary: 0
   token: 0
   toolbar: 0
   ultimate_cron: 0

@@ -6,7 +6,7 @@ dependencies:
     - block_content.type.body
     - field.field.block_content.body.field_body
   module:
-    - text
+    - text_with_summary
 id: block_content.body.default
 targetEntityType: block_content
 bundle: body
