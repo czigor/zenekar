@@ -140,10 +140,6 @@ process:
     -
       plugin: get
       source: field_location_reference
-  field_ticket_selling:
-    -
-      plugin: get
-      source: field_ticket_selling
   field_orchestra_performers:
     -
       plugin: sub_process

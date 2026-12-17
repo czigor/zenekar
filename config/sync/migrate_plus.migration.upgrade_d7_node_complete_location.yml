@@ -80,14 +80,6 @@ process:
     -
       plugin: location_to_address
       source: field_location
-  field_location_geoloc:
-    -
-      plugin: location_to_geolocation
-      source: field_location
-  field_ticket_map_compression:
-    -
-      plugin: get
-      source: field_ticket_map_compression
 destination:
   plugin: 'entity_complete:node'
   translations: true

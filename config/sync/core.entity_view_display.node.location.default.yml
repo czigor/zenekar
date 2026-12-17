@@ -5,7 +5,6 @@ dependencies:
   config:
     - field.field.node.location.field_address
     - field.field.node.location.field_location
-    - field.field.node.location.field_ticket_map_compression
     - filter.format.plain_text
     - node.type.location
   module:
@@ -42,8 +41,7 @@ content:
           enable: true
           weight: -101
           settings:
-            min_zoom: 5
-            reset_zoom: true
+            min_zoom: 12
           map_center_id: fit_bounds
         fixed_boundaries:
           enable: false
@@ -57,6 +55,10 @@ content:
         client_location:
           enable: false
           weight: 0
+          settings:
+            initial_latitude: 0.0
+            initial_longitude: 0.0
+            follow_client: false
           map_center_id: client_location
         ipstack:
           enable: false
@@ -70,15 +72,21 @@ content:
           weight: 0
           settings:
             location_option_id: fixed_value
-            latitude: null
-            longitude: null
+            latitude: 0.0
+            longitude: 0.0
           map_center_id: location_plugins
       map_provider_id: leaflet
       map_provider_settings:
+        conditional_initialization: 'no'
+        conditional_description: 'Clicking this button will embed a map.'
+        conditional_label: 'Show map'
+        conditional_viewport_threshold: 0.8
         map_features:
-          leaflet_client_location_indicator:
+          client_location_indicator:
             enabled: false
             weight: 0
+            settings:
+              icon_path: modules/contrib/geolocation/icons/current_location.png
           leaflet_disable_user_interaction:
             enabled: false
             weight: 0
@@ -116,16 +124,22 @@ content:
             weight: 0
             settings:
               position: topright
-          leaflet_control_locate:
-            enabled: true
+          control_loading_indicator:
+            enabled: false
             weight: 0
             settings:
-              position: topright
-          leaflet_control_recenter:
-            enabled: true
+              position: topleft
+              loading_label: Loading
+          control_locate:
+            enabled: false
             weight: 0
             settings:
-              position: topright
+              position: topleft
+          control_recenter:
+            enabled: false
+            weight: 0
+            settings:
+              position: topleft
           leaflet_control_scale:
             enabled: true
             weight: 0
@@ -133,362 +147,21 @@ content:
               position: topright
               metric: true
               imperial: true
-          leaflet_control_layer:
+          control_tile_layers:
             enabled: false
             weight: 0
             settings:
-              position: topright
-              default_label: Default
-              tile_layer_providers:
-                OpenStreetMap:
-                  'OpenStreetMap Mapnik':
-                    checkbox: false
-                    label: ''
-                  'OpenStreetMap BlackAndWhite':
-                    checkbox: false
-                    label: ''
-                  'OpenStreetMap DE':
-                    checkbox: false
-                    label: ''
-                  'OpenStreetMap CH':
-                    checkbox: false
-                    label: ''
-                  'OpenStreetMap France':
-                    checkbox: false
-                    label: ''
-                  'OpenStreetMap HOT':
-                    checkbox: false
-                    label: ''
-                  'OpenStreetMap BZH':
-                    checkbox: false
-                    label: ''
-                OpenTopoMap:
-                  OpenTopoMap:
-                    checkbox: false
-                    label: ''
-                Thunderforest:
-                  'Thunderforest OpenCycleMap':
-                    checkbox: false
-                    label: ''
-                  'Thunderforest Transport':
-                    checkbox: false
-                    label: ''
-                  'Thunderforest TransportDark':
-                    checkbox: false
-                    label: ''
-                  'Thunderforest SpinalMap':
-                    checkbox: false
-                    label: ''
-                  'Thunderforest Landscape':
-                    checkbox: false
-                    label: ''
-                  'Thunderforest Outdoors':
-                    checkbox: false
-                    label: ''
-                  'Thunderforest Pioneer':
-                    checkbox: false
-                    label: ''
-                OpenMapSurfer:
-                  'OpenMapSurfer Roads':
-                    checkbox: false
-                    label: ''
-                  'OpenMapSurfer Grayscale':
-                    checkbox: false
-                    label: ''
-                Hydda:
-                  'Hydda Full':
-                    checkbox: false
-                    label: ''
-                  'Hydda Base':
-                    checkbox: false
-                    label: ''
-                MapBox:
-                  MapBox:
-                    checkbox: false
-                    label: ''
-                Stamen:
-                  'Stamen Toner':
-                    checkbox: false
-                    label: ''
-                  'Stamen TonerBackground':
-                    checkbox: false
-                    label: ''
-                  'Stamen TonerLite':
-                    checkbox: false
-                    label: ''
-                  'Stamen Watercolor':
-                    checkbox: false
-                    label: ''
-                  'Stamen Terrain':
-                    checkbox: false
-                    label: ''
-                  'Stamen TerrainBackground':
-                    checkbox: false
-                    label: ''
-                  'Stamen TopOSMRelief':
-                    checkbox: false
-                    label: ''
-                Esri:
-                  'Esri WorldStreetMap':
-                    checkbox: false
-                    label: ''
-                  'Esri DeLorme':
-                    checkbox: false
-                    label: ''
-                  'Esri WorldTopoMap':
-                    checkbox: false
-                    label: ''
-                  'Esri WorldImagery':
-                    checkbox: false
-                    label: ''
-                  'Esri WorldTerrain':
-                    checkbox: false
-                    label: ''
-                  'Esri WorldShadedRelief':
-                    checkbox: false
-                    label: ''
-                  'Esri WorldPhysical':
-                    checkbox: false
-                    label: ''
-                  'Esri OceanBasemap':
-                    checkbox: false
-                    label: ''
-                  'Esri NatGeoWorldMap':
-                    checkbox: false
-                    label: ''
-                  'Esri WorldGrayCanvas':
-                    checkbox: false
-                    label: ''
-                HERE:
-                  'HERE normalDay':
-                    checkbox: false
-                    label: ''
-                  'HERE normalDayCustom':
-                    checkbox: false
-                    label: ''
-                  'HERE normalDayGrey':
-                    checkbox: false
-                    label: ''
-                  'HERE normalDayMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE normalDayGreyMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE normalDayTransit':
-                    checkbox: false
-                    label: ''
-                  'HERE normalDayTransitMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE normalNight':
-                    checkbox: false
-                    label: ''
-                  'HERE normalNightMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE normalNightGrey':
-                    checkbox: false
-                    label: ''
-                  'HERE normalNightGreyMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE normalNightTransit':
-                    checkbox: false
-                    label: ''
-                  'HERE normalNightTransitMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE redcuedDay':
-                    checkbox: false
-                    label: ''
-                  'HERE redcuedNight':
-                    checkbox: false
-                    label: ''
-                  'HERE basicMap':
-                    checkbox: false
-                    label: ''
-                  'HERE mapLabels':
-                    checkbox: false
-                    label: ''
-                  'HERE trafficFlow':
-                    checkbox: false
-                    label: ''
-                  'HERE carnavDayGrey':
-                    checkbox: false
-                    label: ''
-                  'HERE hybridDayMobile':
-                    checkbox: false
-                    label: ''
-                  'HERE hybridDayTransit':
-                    checkbox: false
-                    label: ''
-                  'HERE hybridDayGrey':
-                    checkbox: false
-                    label: ''
-                  'HERE pedestrianDay':
-                    checkbox: false
-                    label: ''
-                  'HERE pedestrianNight':
-                    checkbox: false
-                    label: ''
-                  'HERE satelliteDay':
-                    checkbox: false
-                    label: ''
-                  'HERE terrainDay':
-                    checkbox: false
-                    label: ''
-                  'HERE terrainDayMobile':
-                    checkbox: false
-                    label: ''
-                FreeMapSK:
-                  FreeMapSK:
-                    checkbox: false
-                    label: ''
-                MtbMap:
-                  MtbMap:
-                    checkbox: false
-                    label: ''
-                CartoDB:
-                  'CartoDB Positron':
-                    checkbox: false
-                    label: ''
-                  'CartoDB PositronNoLabels':
-                    checkbox: false
-                    label: ''
-                  'CartoDB PositronOnlyLabels':
-                    checkbox: false
-                    label: ''
-                  'CartoDB DarkMatter':
-                    checkbox: false
-                    label: ''
-                  'CartoDB DarkMatterNoLabels':
-                    checkbox: false
-                    label: ''
-                  'CartoDB DarkMatterOnlyLabels':
-                    checkbox: false
-                    label: ''
-                  'CartoDB Voyager':
-                    checkbox: false
-                    label: ''
-                  'CartoDB VoyagerNoLabels':
-                    checkbox: false
-                    label: ''
-                  'CartoDB VoyagerOnlyLabels':
-                    checkbox: false
-                    label: ''
-                  'CartoDB VoyagerLabelsUnder':
-                    checkbox: false
-                    label: ''
-                HikeBike:
-                  HikeBike:
-                    checkbox: false
-                    label: ''
-                  'HikeBike HillShading':
-                    checkbox: false
-                    label: ''
-                BasemapAT:
-                  'BasemapAT basemap':
-                    checkbox: false
-                    label: ''
-                  'BasemapAT grau':
-                    checkbox: false
-                    label: ''
-                  'BasemapAT overlay':
-                    checkbox: false
-                    label: ''
-                  'BasemapAT highdpi':
-                    checkbox: false
-                    label: ''
-                  'BasemapAT orthofoto':
-                    checkbox: false
-                    label: ''
-                NLS:
-                  NLS:
-                    checkbox: false
-                    label: ''
-                GeoportailFrance:
-                  'GeoportailFrance parcels':
-                    checkbox: false
-                    label: ''
-                  'GeoportailFrance ignMaps':
-                    checkbox: false
-                    label: ''
-                  'GeoportailFrance maps':
-                    checkbox: false
-                    label: ''
-                  'GeoportailFrance orthos':
-                    checkbox: false
-                    label: ''
-              tile_providers_options:
-                Thunderforest:
-                  apikey: ''
-                MapBox:
-                  accessToken: ''
-                HERE:
-                  app_id: ''
-                  app_code: ''
-                GeoportailFrance:
-                  apikey: ''
+              position: topleft
+          control_view_fullscreen:
+            enabled: false
+            weight: 0
+            settings:
+              position: topleft
           leaflet_control_zoom:
             enabled: true
             weight: 0
             settings:
               position: topright
-          leaflet_marker_clusterer:
-            enabled: false
-            weight: 0
-            settings:
-              cluster_settings:
-                show_coverage_on_hover: true
-                zoom_to_bounds_on_click: true
-              disable_clustering_at_zoom: 0
-              custom_marker_settings: ''
-          leaflet_marker_icon:
-            enabled: false
-            weight: 0
-            settings:
-              marker_shadow_path: ''
-              marker_icon_path: ''
-              icon_size:
-                width: null
-                height: null
-              icon_anchor:
-                x: null
-                'y': null
-              popup_anchor:
-                x: 0
-                'y': 0
-              shadow_size:
-                width: null
-                height: null
-              shadow_anchor:
-                x: null
-                'y': null
-          leaflet_marker_popup:
-            enabled: true
-            weight: 0
-            settings:
-              info_auto_display: false
-              max_width: 300
-              min_width: 50
-              max_height: 0
-              auto_pan: true
-              keep_in_view: false
-              close_button: true
-              auto_close: true
-              close_on_escape_key: true
-              class_name: ''
-          geolocation_marker_scroll_to_id:
-            enabled: false
-            weight: 0
-            settings:
-              scroll_target_id: ''
-          leaflet_marker_zoom_and_animate:
-            enabled: false
-            weight: 0
-            settings:
-              marker_zoom_anchor_id: ''
           leaflet_max_bounds:
             enabled: false
             weight: 0
@@ -497,48 +170,26 @@ content:
               south: null
               east: null
               west: null
-          leaflet_custom_tile_layer:
+          control_geocoder:
             enabled: false
             weight: 0
             settings:
-              tile_layer_url: '//{s}.tile.osm.org/{z}/{x}/{y}.png'
-              tile_layer_attribution: '&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> contributors'
-              tile_layer_subdomains: abc
-              tile_layer_zoom: 18
-          leaflet_tile_layer_overlay:
-            enabled: false
-            weight: 0
-            settings:
-              tile_layer_overlay: OpenInfraMap.Power
-          leaflet_tile_layer:
-            enabled: false
-            weight: 0
-            settings:
-              tile_layer_provider: 'OpenStreetMap Mapnik'
-              tile_provider_options:
-                Thunderforest:
-                  apikey: ''
-                MapBox:
-                  accessToken: ''
-                HERE:
-                  app_id: ''
-                  app_code: ''
-                GeoportailFrance:
-                  apikey: ''
-          leaflet_control_geocoder:
-            enabled: false
-            weight: 0
-            settings:
-              position: topright
+              position: topleft
               geocoder: photon
-              settings:
-                label: Address
+              geocoder_settings:
+                label: Cím
                 description: 'Enter an address to be localized.'
                 autocomplete_min_length: 1
                 location_priority:
                   lat: null
                   lng: null
+                bbox:
+                  lat_north_east: null
+                  lng_north_east: null
+                  lat_south_west: null
+                  lng_south_west: null
                 remove_duplicates: false
+              show_marker: false
           leaflet_wms:
             enabled: false
             weight: 0
@@ -551,11 +202,549 @@ content:
               format: image/jpeg
               transparent: false
               identify: false
-        zoom: '13'
+        data_layers:
+          'geolocation_default_layer:default':
+            enabled: true
+            weight: -1
+            settings:
+              features:
+                leaflet_marker_clusterer:
+                  enabled: false
+                  weight: 0
+                  settings:
+                    cluster_settings:
+                      show_coverage_on_hover: true
+                      zoom_to_bounds_on_click: true
+                    disable_clustering_at_zoom: 0
+                    custom_marker_settings: ''
+                leaflet_marker_icon:
+                  enabled: false
+                  weight: 0
+                  settings:
+                    marker_shadow_path: ''
+                    marker_icon_path: ''
+                    icon_size:
+                      width: null
+                      height: null
+                    icon_anchor:
+                      x: null
+                      'y': null
+                    popup_anchor:
+                      x: 0
+                      'y': 0
+                    shadow_size:
+                      width: null
+                      height: null
+                    shadow_anchor:
+                      x: null
+                      'y': null
+                leaflet_marker_popup:
+                  enabled: true
+                  weight: 0
+                  settings:
+                    info_auto_display: false
+                    max_width: 300
+                    min_width: 50
+                    max_height: 0
+                    auto_pan: true
+                    keep_in_view: false
+                    close_button: true
+                    auto_close: true
+                    close_on_escape_key: true
+                    class_name: ''
+                geolocation_marker_scroll_to_id:
+                  enabled: false
+                  weight: 0
+                  settings:
+                    scroll_target_id: ''
+                marker_zoom_by_anchor:
+                  enabled: false
+                  weight: 0
+                  settings:
+                    marker_zoom_anchor_id: ''
+                    click_marker: false
+        tile_layers:
+          geolocation_tile_safecast:
+            layers:
+              'geolocation_tile_safecast:default':
+                enabled: 0
+                weight: 0
+          geolocation_tile_usgs:
+            layers:
+              'geolocation_tile_usgs:topo':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_usgs:imagery':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_usgs:imagery_topo':
+                enabled: 0
+                weight: 0
+          geolocation_tile_esri:
+            layers:
+              'geolocation_tile_esri:world_street_map':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:world_topo_map':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:world_imagery':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:world_terrain':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:world_shaded_relief':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:world_physical':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:ocean_basemap':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:natgeo_world_map':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_esri:world_gray_canvas':
+                enabled: 0
+                weight: 0
+          geolocation_tile_cyclosm:
+            layers:
+              'geolocation_tile_cyclosm:default':
+                enabled: 0
+                weight: 0
+          geolocation_tile_geoportailfrance:
+            layers:
+              'geolocation_tile_geoportailfrance:plan':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_geoportailfrance:orthos':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_geoportailfrance:parcels':
+                enabled: 0
+                weight: 0
+          geolocation_tile_openseamap:
+            layers:
+              'geolocation_tile_openseamap:seamark':
+                enabled: 0
+                weight: 0
+          geolocation_tile_opnvkarte:
+            layers:
+              'geolocation_tile_opnvkarte:default':
+                enabled: 0
+                weight: 0
+          geolocation_tile_opensnowmap:
+            layers:
+              'geolocation_tile_opensnowmap:pistes':
+                enabled: 0
+                weight: 0
+          geolocation_tile_azuremaps:
+            settings:
+              subscription_key: ''
+              use_current_language: false
+            layers:
+              'geolocation_tile_azuremaps:imagery':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_azuremaps:base_road':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_azuremaps:base_dark_grey':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_azuremaps:base_hybrid_road':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_azuremaps:terra_main':
+                enabled: 0
+                weight: 0
+          geolocation_tile_swisstopo:
+            layers:
+              'geolocation_tile_swisstopo:national_map_color':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_swisstopo:national_map_grey':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_swisstopo:swissimage':
+                enabled: 0
+                weight: 0
+          geolocation_tile_cartodb:
+            settings:
+              key: ''
+            layers:
+              'geolocation_tile_cartodb:positron':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:positron_no_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:positron_only_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:dark_matter':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:dark_matter_no_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:dark_matter_only_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:voyager':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:voyager_no_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:voyager_only_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_cartodb:voyager_labels_under':
+                enabled: 0
+                weight: 0
+          geolocation_tile_openstreetmap:
+            layers:
+              'geolocation_tile_openstreetmap:mapnik':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openstreetmap:de':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openstreetmap:ch':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openstreetmap:france':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openstreetmap:hot':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openstreetmap:bzh':
+                enabled: 0
+                weight: 0
+          geolocation_tile_basemapat:
+            layers:
+              'geolocation_tile_basemapat:basemap':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_basemapat:grau':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_basemapat:terrain':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_basemapat:surface':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_basemapat:orthofoto':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_basemapat:overlay':
+                enabled: 0
+                weight: 0
+          geolocation_tile_nls:
+            settings:
+              key: ''
+            layers:
+              'geolocation_tile_nls:osgb63k1885':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nls:osgb1888':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nls:osgb10k1888':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nls:osgb1919':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nls:osgb25k1937':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nls:osgb63k1955':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nls:oslondon1k1893':
+                enabled: 0
+                weight: 0
+          geolocation_tile_freemapsk:
+            layers:
+              'geolocation_tile_freemapsk:default':
+                enabled: 0
+                weight: 0
+          geolocation_tile_topplusopen:
+            layers:
+              'geolocation_tile_topplusopen:color':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_topplusopen:grey':
+                enabled: 0
+                weight: 0
+          geolocation_tile_nlmaps:
+            layers:
+              'geolocation_tile_nlmaps:standaard':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nlmaps:pastel':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nlmaps:grijs':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nlmaps:water':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_nlmaps:luchtfoto':
+                enabled: 0
+                weight: 0
+          geolocation_tile_waymarkedtrails:
+            layers:
+              'geolocation_tile_waymarkedtrails:hiking':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_waymarkedtrails:cycling':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_waymarkedtrails:mtb':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_waymarkedtrails:slopes':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_waymarkedtrails:riding':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_waymarkedtrails:skating':
+                enabled: 0
+                weight: 0
+          geolocation_tile_openweathermap:
+            settings:
+              api_key: ''
+            layers:
+              'geolocation_tile_openweathermap:clouds':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openweathermap:precipitation':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openweathermap:pressure':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openweathermap:wind':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openweathermap:temperature':
+                enabled: 0
+                weight: 0
+          geolocation_tile_jawg:
+            settings:
+              access_token: ''
+              use_current_language: false
+            layers:
+              'geolocation_tile_jawg:streets':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_jawg:terrain':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_jawg:lagoon':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_jawg:sunny':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_jawg:dark':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_jawg:light':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_jawg:matrix':
+                enabled: 0
+                weight: 0
+          geolocation_tile_custom:
+            settings:
+              url: ''
+              attribution: ''
+              max_zoom: null
+              overlay: false
+            layers:
+              'geolocation_tile_custom:default':
+                enabled: 0
+                weight: 0
+          geolocation_tile_stadia:
+            settings:
+              api_key: ''
+            layers:
+              'geolocation_tile_stadia:alidade_smooth':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:alidade_smooth_dark':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:alidade_satellite':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:outdoors':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:osm_bright':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:stamen_toner':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:stamen_toner_lite':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:stamen_watercolor':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:stamen_terrain':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:stamen_toner_labels':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_stadia:stamen_terrain_labels':
+                enabled: 0
+                weight: 0
+          geolocation_tile_basemapde:
+            layers:
+              'geolocation_tile_basemapde:color':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_basemapde:grey':
+                enabled: 0
+                weight: 0
+          geolocation_tile_maptiler:
+            settings:
+              key: ''
+            layers:
+              'geolocation_tile_maptiler:streets':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:basic':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:bright':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:outdoor':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:topo':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:winter':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:satellite':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:hybrid':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:toner':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:dataviz':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_maptiler:ocean':
+                enabled: 0
+                weight: 0
+          geolocation_tile_openrailwaymap:
+            layers:
+              'geolocation_tile_openrailwaymap:standard':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openrailwaymap:maxspeed':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_openrailwaymap:electrification':
+                enabled: 0
+                weight: 0
+          geolocation_tile_mapbox:
+            settings:
+              access_token: ''
+            layers:
+              'geolocation_tile_mapbox:streets':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_mapbox:outdoors':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_mapbox:light':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_mapbox:dark':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_mapbox:satellite':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_mapbox:satellite_streets':
+                enabled: 0
+                weight: 0
+          geolocation_tile_thunderforest:
+            settings:
+              apikey: ''
+            layers:
+              'geolocation_tile_thunderforest:cycle':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:transport':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:transport-dark':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:spinal-map':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:landscape':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:outdoors':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:pioneer':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:mobile-atlas':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_thunderforest:neighbourhood':
+                enabled: 0
+                weight: 0
+          geolocation_tile_tomtom:
+            settings:
+              key: ''
+              use_current_language: false
+            layers:
+              'geolocation_tile_tomtom:basic':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_tomtom:hybrid':
+                enabled: 0
+                weight: 0
+              'geolocation_tile_tomtom:labels':
+                enabled: 0
+                weight: 0
+          geolocation_tile_opentopomap:
+            layers:
+              'geolocation_tile_opentopomap:default':
+                enabled: 0
+                weight: 0
+        zoom: '12'
         height: 400px
         width: 100%
         minZoom: '0'
-        maxZoom: '0'
+        maxZoom: '17'
         maxBounds:
           north_east_bound:
             lat: null
@@ -599,5 +788,4 @@ content:
     weight: 100
     region: content
 hidden:
-  field_ticket_map_compression: true
   langcode: true

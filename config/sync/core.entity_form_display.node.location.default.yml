@@ -5,11 +5,10 @@ dependencies:
   config:
     - field.field.node.location.field_address
     - field.field.node.location.field_location
-    - field.field.node.location.field_ticket_map_compression
     - node.type.location
   module:
     - address
-    - geolocation_leaflet
+    - geolocation
     - path
 id: node.location.default
 targetEntityType: node
@@ -26,74 +25,22 @@ content:
     type: address_default
     weight: 9
     region: content
-    settings: {  }
+    settings:
+      wrapper_type: fieldset
     third_party_settings: {  }
   field_location:
-    type: geolocation_leaflet
+    type: geolocation_map
     weight: 10
     region: content
     settings:
+      map_provider_id: null
+      map_provider_settings: {  }
       allow_override_map_settings: 0
+      hide_inputs: false
+      set_result_on_geocode: false
       centre:
         fit_bounds:
           enable: true
-      leaflet_settings:
-        map_features:
-          leaflet_control_zoom:
-            enabled: true
-          leaflet_control_attribution:
-            enabled: true
-            settings:
-              position: bottomright
-          leaflet_marker_popup:
-            enabled: true
-          leaflet_control_geocoder:
-            enabled: true
-            weight: -100
-        zoom: '10'
-        height: 400px
-        width: 100%
-        minZoom: '0'
-        maxZoom: '0'
-        maxBounds:
-          north_east_bound: {  }
-          south_west_bound: {  }
-        crs: EPSG3857
-        preferCanvas: false
-        zoomSnap: 1
-        zoomDelta: 1
-        trackResize: true
-        boxZoom: true
-        doubleClickZoom: true
-        dragging: true
-        zoomAnimation: true
-        zoomAnimationThreshold: 4
-        fadeAnimation: true
-        markerZoomAnimation: true
-        inertia: false
-        inertiaDeceleration: 3000
-        easeLinearity: 0.2
-        worldCopyJump: false
-        maxBoundsViscosity: 0.0
-        keyboard: true
-        keyboardPanDelta: 80
-        scrollWheelZoom: true
-        wheelDebounceTime: 40
-        wheelPxPerZoomLevel: 60
-        tap: true
-        tapTolerance: 15
-        touchZoom: true
-        bounceAtZoomLimits: true
-      auto_client_location: ''
-      auto_client_location_marker: ''
-      hide_textfield_form: false
-    third_party_settings: {  }
-  field_ticket_map_compression:
-    type: number
-    weight: 11
-    region: content
-    settings:
-      placeholder: ''
     third_party_settings: {  }
   langcode:
     type: language_select
